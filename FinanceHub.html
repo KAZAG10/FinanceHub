@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F2F2F7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Finanzas" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23007AFF'/%3E%3Ctext x='256' y='320' font-size='260' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'%3E$%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23007AFF'/%3E%3Ctext x='256' y='320' font-size='260' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'%3E$%3C/text%3E%3C/svg%3E" />
+  <title>Finanzas — Registro Personal</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #F2F2F7;
+      --card: #FFFFFF;
+      --card-secondary: #F9F9FB;
+      --text: #1C1C1E;
+      --text-secondary: #8E8E93;
+      --separator: rgba(60, 60, 67, 0.12);
+      --blue: #007AFF;
+      --green: #34C759;
+      --red: #FF3B30;
+      --orange: #FF9500;
+      --purple: #AF52DE;
+      --teal: #5AC8FA;
+      --indigo: #5856D6;
+      --segment-bg: rgba(118, 118, 128, 0.12);
+      --segment-active: #FFFFFF;
+      --tab-bg: rgba(249, 249, 249, 0.88);
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.045);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    body.dark {
+      --bg: #000000;
+      --card: #1C1C1E;
+      --card-secondary: #2C2C2E;
+      --text: #F2F2F7;
+      --text-secondary: #98989D;
+      --separator: rgba(255, 255, 255, 0.12);
+      --segment-bg: rgba(118, 118, 128, 0.24);
+      --segment-active: #3A3A3C;
+      --tab-bg: rgba(28, 28, 30, 0.88);
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 92px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px 14px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--separator);
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+      opacity: 0.8;
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--segment-bg);
+      padding: 3px;
+      border-radius: 11px;
+      margin-bottom: 14px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 8px;
+      border-radius: 8.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .segmented button.active {
+      background: var(--segment-active);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Period Navigator */
+    .period-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .period-nav button {
+      background: var(--card);
+      border: 1px solid var(--separator);
+      color: var(--blue);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .period-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-transform: capitalize;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--separator);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-secondary);
+      margin: 0 0 10px;
+    }
+
+    /* Balance Hero */
+    .balance-amount {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin: 2px 0 14px;
+    }
+
+    .balance-positive { color: var(--text); }
+    .balance-negative { color: var(--red); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .summary-pill {
+      background: var(--card-secondary);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      border: 1px solid var(--separator);
+    }
+
+    .summary-pill .label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-green { background: var(--green); }
+    .dot-red { background: var(--red); }
+
+    .summary-pill .value {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-blue { color: var(--blue); }
+
+    /* Chart */
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-top: 6px;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 150px;
+      gap: 6px;
+      padding: 8px 4px 0;
+      border-bottom: 1px solid var(--separator);
+    }
+
+    .bar-group {
+      flex: 1;
+      min-width: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 122px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .bar {
+      width: 8px;
+      border-radius: 4px 4px 0 0;
+      min-height: 3px;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar.income { background: var(--green); }
+    .bar.expense { background: var(--red); }
+
+    .bar-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      white-space: nowrap;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 16px;
+      justify-content: flex-end;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    .chart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Category Breakdown */
+    .cat-row {
+      margin-bottom: 10px;
+    }
+    .cat-row:last-child { margin-bottom: 0; }
+    .cat-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    .cat-track {
+      height: 7px;
+      background: var(--segment-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cat-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--blue);
+      transition: width 0.3s ease;
+    }
+
+    /* Transaction List */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--separator);
+      gap: 12px;
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .tx-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      background: var(--card-secondary);
+      border: 1px solid var(--separator);
+    }
+
+    .tx-info {
+      min-width: 0;
+    }
+
+    .tx-title {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .tx-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .tx-amount {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .tx-delete {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 0 0;
+    }
+
+    .tx-delete:hover { color: var(--red); }
+
+    /* Forms & Inputs */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--separator);
+      background: var(--card-secondary);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input:focus, select:focus {
+      border-color: var(--blue);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-md);
+      background: var(--card-secondary);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: rgba(255, 59, 48, 0.12);
+      color: var(--red);
+      border: none;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    /* Scanner Dropzone */
+    .upload-zone {
+      border: 2px dashed rgba(0, 122, 255, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 26px 16px;
+      text-align: center;
+      background: rgba(0, 122, 255, 0.04);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .upload-zone:hover {
+      background: rgba(0, 122, 255, 0.08);
+    }
+
+    .upload-zone .emoji {
+      font-size: 36px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .receipt-preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      background: var(--card-secondary);
+      border: 1px solid var(--separator);
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(52, 199, 89, 0.14);
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .badge.warn {
+      background: rgba(255, 149, 0, 0.14);
+      color: var(--orange);
+    }
+
+    /* Bottom Tab Bar */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--tab-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--separator);
+      display: flex;
+      justify-content: center;
+      z-index: 50;
+      padding: 6px 0 calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .tab-bar-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .tab-btn .tab-icon {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .tab-btn.active {
+      color: var(--blue);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--card);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px 28px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: var(--segment-bg);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .currency-toggle {
+      background: var(--segment-bg);
+      border: 1px solid var(--separator);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .currency-toggle span {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .currency-toggle span.active {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .bcv-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow);
+    }
+
+    .bcv-bar-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .bcv-bar-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .bcv-bar-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .bcv-refresh-btn {
+      background: rgba(0, 122, 255, 0.12);
+      color: var(--blue);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bcv-refresh-btn:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    .balance-equiv {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: -8px 0 14px;
+      font-weight: 500;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(28, 28, 30, 0.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Card Header + Hamburger Menu */
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .card-header-row .card-title {
+      margin: 0;
+    }
+
+    .hamburger-btn {
+      background: var(--card-secondary);
+      border: 1px solid var(--separator);
+      border-radius: 8px;
+      width: 32px;
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 15px;
+      height: 1.8px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+
+    .chart-menu {
+      position: absolute;
+      top: 34px;
+      right: 0;
+      background: var(--card);
+      border: 1px solid var(--separator);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+      padding: 6px;
+      min-width: 195px;
+      z-index: 40;
+      display: none;
+    }
+
+    .chart-menu.open {
+      display: block;
+    }
+
+    .chart-menu button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chart-menu button:hover,
+    .chart-menu button.active {
+      background: rgba(0, 122, 255, 0.12);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* Breakdown Items */
+    .breakdown-box {
+      background: var(--card-secondary);
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 28px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .breakdown-row .input {
+      padding: 8px 10px;
+      font-size: 13.5px;
+    }
+
+    .btn-remove-item {
+      background: rgba(255, 59, 48, 0.12);
+      color: var(--red);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add-item {
+      background: rgba(0, 122, 255, 0.1);
+      color: var(--blue);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .tx-item.clickable {
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 12px 6px;
+      transition: background 0.15s ease;
+    }
+
+    .tx-item.clickable:hover {
+      background: var(--card-secondary);
+    }
+
+    .method-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(0, 122, 255, 0.1);
+      color: var(--blue);
+      margin-top: 3px;
+    }
+
+    .detail-item-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--separator);
+      font-size: 14px;
+    }
+
+    .detail-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--separator);
+      background: var(--card-secondary);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .account-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--separator);
+    }
+
+    .account-row:last-child {
+      border-bottom: none;
+    }
+
+    .account-row.clickable {
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 10px 6px;
+      transition: background 0.15s ease;
+    }
+
+    .account-row.clickable:hover {
+      background: var(--card-secondary);
+    }
+
+    .google-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #FFFFFF;
+      color: #1C1C1E;
+      border: 1px solid #DADCE0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .google-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <div class="header">
+      <div>
+        <h1 id="pageTitle">Resumen</h1>
+        <div class="header-subtitle" id="pageSubtitle">Control de ingresos y egresos</div>
+      </div>
+      <div class="header-actions">
+        <button class="currency-toggle" onclick="toggleDisplayCurrency()" title="Cambiar entre $ y Bs.">
+          <span id="currPillUSD" class="active">$</span>
+          <span id="currPillVES">Bs.</span>
+        </button>
+        <button class="icon-btn" onclick="switchView('scanner')" title="Escanear factura">⊡</button>
+        <button class="icon-btn" onclick="openAddModal()">+ Nuevo</button>
+      </div>
+    </div>
+
+    <!-- TASA BCV BAR -->
+    <div class="bcv-bar">
+      <div class="bcv-bar-info">
+        <div class="bcv-bar-title" id="bcvRateLabel">Tasa BCV: Cargando...</div>
+        <div class="bcv-bar-sub" id="bcvUpdatedLabel">Sincronizando tasa oficial del día</div>
+      </div>
+      <button class="bcv-refresh-btn" id="bcvRefreshBtn" onclick="fetchBCVRate(true)">↻ Actualizar</button>
+    </div>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="segmented" id="periodSegmented">
+        <button data-period="weekly" onclick="setPeriod('weekly')">Semanal</button>
+        <button data-period="monthly" class="active" onclick="setPeriod('monthly')">Mensual</button>
+        <button data-period="annual" onclick="setPeriod('annual')">Anual</button>
+      </div>
+
+      <div class="period-nav">
+        <button onclick="shiftPeriod(-1)" aria-label="Anterior">‹</button>
+        <div class="period-label" id="periodLabel">—</div>
+        <button onclick="shiftPeriod(1)" aria-label="Siguiente">›</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Balance del período</div>
+        <div class="balance-amount" id="balanceAmount">$0.00</div>
+        <div class="balance-equiv" id="balanceEquiv">Equivalente: Bs. 0.00</div>
+        <div class="summary-grid">
+          <div class="summary-pill">
+            <div class="label"><span class="dot dot-green"></span> Ingresos</div>
+            <div class="value text-green" id="totalIncome">$0.00</div>
+          </div>
+          <div class="summary-pill">
+            <div class="label"><span class="dot dot-red"></span> Egresos</div>
+            <div class="value text-red" id="totalExpense">$0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">Comparativa Ingresos vs Egresos</div>
+          <button class="hamburger-btn" onclick="toggleChartMenu(event)" aria-label="Cambiar vista de gráfico" title="Cambiar visualización">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="chart-menu" id="chartMenu">
+            <button data-mode="bars" class="active" onclick="setChartMode('bars')">📊 Barras agrupadas <span>✓</span></button>
+            <button data-mode="line" onclick="setChartMode('line')">📈 Tendencia (Líneas) <span></span></button>
+            <button data-mode="net" onclick="setChartMode('net')">⚖️ Balance Neto <span></span></button>
+            <button data-mode="horizontal" onclick="setChartMode('horizontal')">☰ Resumen Horizontal <span></span></button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <div id="chartContainer"></div>
+        </div>
+        <div class="chart-legend" id="chartLegend">
+          <span><span class="dot dot-green"></span> Ingresos</span>
+          <span><span class="dot dot-red"></span> Egresos</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">Cambio de Capital (USD / Cripto ⇄ Bs.)</div>
+          <button class="bcv-refresh-btn" onclick="openExchangeModal()">+ Registrar cambio</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-secondary); margin:0 0 10px;">
+          Registra ventas de Efectivo USD o Cripto (USDT/USDC) para recibir Bolívares, o compras de divisas/cripto con Bolívares.
+        </p>
+        <div class="tx-list" id="exchangeList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Egresos por categoría</div>
+        <div id="categoryBreakdown"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Movimientos recientes</div>
+        <div class="tx-list" id="recentList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: CUENTAS Y SALDOS -->
+    <section id="view-accounts" class="view">
+      <div class="card" id="accountBalancesCard">
+        <div class="card-header-row">
+          <div class="card-title">Saldos por método y cuentas</div>
+          <button class="bcv-refresh-btn" onclick="openManageMethodsModal()">⚙ Gestionar</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-secondary); margin:0 0 10px;">
+          Toca cualquier cuenta o método para ver el historial exacto de movimientos que modificaron su saldo.
+        </p>
+        <div id="accountBalancesList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MOVIMIENTOS -->
+    <section id="view-transactions" class="view">
+      <div class="segmented">
+        <button class="active" id="filter-all" onclick="setTxFilter('all')">Todos</button>
+        <button id="filter-income" onclick="setTxFilter('income')">Ingresos</button>
+        <button id="filter-expense" onclick="setTxFilter('expense')">Egresos</button>
+      </div>
+
+      <div class="form-group">
+        <input type="text" class="input" id="searchInput" placeholder="Buscar comercio, concepto o categoría..." oninput="renderTransactions()" />
+      </div>
+
+      <div class="card">
+        <div class="tx-list" id="fullTxList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ESCANEAR FACTURA (GEMINI) -->
+    <section id="view-scanner" class="view">
+      <div class="card" id="scannerStepUpload">
+        <div class="card-title">Escanear factura para egresos</div>
+        <p style="font-size:14px; color:var(--text-secondary); margin-top:0;">
+          Sube o toma una foto de tu factura. Gemini extraerá el <strong>nombre del comercio</strong> y el <strong>monto total</strong> para que puedas verificarlos antes de guardar.
+        </p>
+
+        <input type="file" id="receiptFileInput" accept="image/*" capture="environment" style="display:none" onchange="handleReceiptSelected(event)" />
+
+        <div class="upload-zone" onclick="document.getElementById('receiptFileInput').click()">
+          <span class="emoji">🧾</span>
+          <div style="font-weight:600; font-size:15px; color:var(--blue);">Seleccionar o tomar foto de factura</div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">JPG, PNG o WEBP</div>
+        </div>
+
+        <div id="selectedPreviewBox" style="display:none; margin-top:16px;">
+          <img id="receiptPreviewImg" class="receipt-preview-img" alt="Vista previa de factura" />
+          <button class="btn-primary" id="btnAnalyzeReceipt" onclick="analyzeReceiptWithGemini()">
+            Analizar factura con Gemini
+          </button>
+        </div>
+
+        <div style="margin-top:14px; text-align:center;">
+          <button class="btn-secondary" onclick="simulateReceiptScan()">
+            Probar vista preliminar (Demo sin API Key)
+          </button>
+        </div>
+      </div>
+
+      <!-- VISTA PRELIMINAR Y VERIFICACIÓN MANUAL -->
+      <div class="card" id="scannerStepVerify" style="display:none;">
+        <div class="badge" id="verifyBadge">✓ Escaneo listo para verificación</div>
+        <div class="card-title">Vista preliminar — Verificar datos</div>
+        <p style="font-size:13px; color:var(--text-secondary); margin-top:0;">
+          Revisa que el nombre del comercio y el monto total sean correctos. Puedes modificarlos manualmente antes de guardar en Egresos.
+        </p>
+
+        <img id="verifyPreviewImg" class="receipt-preview-img" style="display:none;" alt="Factura escaneada" />
+
+        <div class="form-group">
+          <label for="scanMerchant">Nombre del comercio</label>
+          <input type="text" id="scanMerchant" class="input" placeholder="Ej. Supermercado Central" />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="scanAmount">Monto total</label>
+            <input type="number" id="scanAmount" class="input" step="0.01" min="0" placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label for="scanCurrency">Moneda de factura</label>
+            <select id="scanCurrency">
+              <option value="USD">$ (Dólares)</option>
+              <option value="VES">Bs. (Bolívares BCV)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="scanDate">Fecha</label>
+          <input type="date" id="scanDate" class="input" />
+        </div>
+
+        <div class="form-group">
+          <label for="scanCategory">Categoría</label>
+          <select id="scanCategory">
+            <option value="Alimentación">🍔 Alimentación</option>
+            <option value="Compras">🛍️ Compras</option>
+            <option value="Transporte">🚗 Transporte</option>
+            <option value="Servicios">💡 Servicios</option>
+            <option value="Salud">💊 Salud</option>
+            <option value="Entretenimiento">🎬 Entretenimiento</option>
+            <option value="Otros">📦 Otros</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="scanPayMethod">Método de pago</label>
+          <select id="scanPayMethod" onchange="onPaymentMethodChange('scan')">
+            <option value="Pago Móvil">📱 Pago Móvil</option>
+            <option value="Débito">💳 Débito</option>
+            <option value="Binance/Cripto">🪙 Binance / Cripto</option>
+            <option value="Efectivo">💵 Efectivo (Dólar USD)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="scanBankGroup">
+          <label for="scanBank">Banco</label>
+          <select id="scanBank"></select>
+        </div>
+
+        <div class="form-group" id="scanCryptoGroup" style="display:none;">
+          <label for="scanCrypto">Criptomoneda</label>
+          <select id="scanCrypto">
+            <option value="USDT">USDT (Tether)</option>
+            <option value="USDC">USDC</option>
+          </select>
+        </div>
+
+        <div class="breakdown-box">
+          <label style="display:block; font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">
+            Desglose de factura (productos / servicios)
+          </label>
+          <div id="scanBreakdownRows"></div>
+          <button type="button" class="btn-add-item" onclick="addBreakdownRow('scan')">+ Agregar producto o servicio</button>
+        </div>
+
+        <div class="form-group">
+          <label for="scanNotes">Notas (opcional)</label>
+          <input type="text" id="scanNotes" class="input" placeholder="Detalle adicional..." />
+        </div>
+
+        <div class="row-2" style="margin-top:10px;">
+          <button class="btn-secondary" onclick="resetScanner()">Cancelar</button>
+          <button class="btn-primary" onclick="confirmScannedExpense()">Guardar Egreso</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: AJUSTES -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <div class="card-title">Cuenta Google y Respaldo en Sheets</div>
+        <div id="googleStatusBox" style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">
+          Inicia sesión con tu cuenta de Google para conectar tu Google Sheet y enviar un respaldo automático al final de cada mes.
+        </div>
+        <div class="form-group">
+          <label for="googleClientIdInput">Google OAuth Client ID (Web)</label>
+          <input type="text" id="googleClientIdInput" class="input" placeholder="123456-abc.apps.googleusercontent.com" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button class="google-btn" id="btnGoogleSignIn" onclick="signInWithGoogle()">
+            <span>G</span> Iniciar sesión con Google
+          </button>
+          <button class="btn-secondary" id="btnBackupSheetsNow" style="display:none;" onclick="backupToGoogleSheets(true)">
+            Respaldar ahora en Google Sheets
+          </button>
+          <button class="btn-danger" id="btnGoogleSignOut" style="display:none;" onclick="signOutGoogle()">
+            Cerrar sesión de Google
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Perfil y Métodos</div>
+        <div class="form-group">
+          <label for="profileNameInput">Tu nombre o seudónimo</label>
+          <input type="text" id="profileNameInput" class="input" placeholder="Ej. Victor" onchange="saveProfileName()" />
+        </div>
+        <button class="btn-secondary" onclick="openManageMethodsModal()">Agregar o cambiar bancos / cripto</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Configuración de Gemini AI</div>
+        <div class="form-group">
+          <label for="geminiKeyInput">Gemini API Key</label>
+          <input type="password" id="geminiKeyInput" class="input" placeholder="AIza..." />
+        </div>
+        <div class="form-group">
+          <label for="geminiModelSelect">Modelo Gemini</label>
+          <select id="geminiModelSelect">
+            <option value="gemini-3.8-flash">gemini-3.8-flash (Recomendado)</option>
+            <option value="gemini-3.7-flash">gemini-3.7-flash</option>
+            <option value="gemini-4-neon">gemini-4-neon</option>
+            <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <button class="btn-secondary" onclick="fetchAvailableGeminiModels()">Detectar modelos</button>
+          <button class="btn-primary" onclick="saveSettings()">Guardar configuración</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Tasa BCV del día ($ ⇄ Bs.)</div>
+        <div class="form-group">
+          <label for="bcvManualInput">Tasa oficial (Bs. por 1 $)</label>
+          <input type="number" id="bcvManualInput" class="input" step="0.01" min="0.01" placeholder="Ej. 45.50" />
+        </div>
+        <div class="row-2">
+          <button class="btn-secondary" onclick="fetchBCVRate(true)">Obtener BCV hoy</button>
+          <button class="btn-primary" onclick="saveManualBCVRate()">Guardar tasa manual</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Apariencia y Moneda de Vista</div>
+        <div class="form-group">
+          <label for="currencySelect">Moneda principal mostrada</label>
+          <select id="currencySelect" onchange="saveSettings()">
+            <option value="USD">$ (Dólares USD)</option>
+            <option value="VES">Bs. (Bolívares — Tasa BCV)</option>
+          </select>
+        </div>
+        <button class="btn-secondary" onclick="toggleDarkMode()">Alternar Modo Claro / Oscuro</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Instalar App en Android / Teléfono (PWA)</div>
+        <p style="font-size:12.5px; color:var(--text-secondary); margin:0 0 10px;">
+          Puedes instalar esta web como una aplicación independiente en la pantalla de inicio de tu Android.
+        </p>
+        <button class="btn-primary" id="btnInstallPWA" style="display:none; margin-bottom:8px;" onclick="installPWA()">📲 Instalar App en este dispositivo</button>
+        <div style="font-size:12px; color:var(--text-secondary);" id="pwaInstallHint">
+          En Chrome Android, abre el menú <strong>⋮</strong> y selecciona <strong>«Instalar aplicación»</strong> o <strong>«Agregar a pantalla principal»</strong>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Datos locales</div>
+        <div class="row-2" style="margin-bottom:10px;">
+          <button class="btn-secondary" onclick="exportData()">Exportar JSON</button>
+          <button class="btn-secondary" onclick="loadSampleData()">Cargar demo</button>
+        </div>
+        <button class="btn-danger" onclick="clearAllData()">Borrar todos los datos</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM TAB BAR -->
+  <nav class="tab-bar">
+    <div class="tab-bar-inner">
+      <button class="tab-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+        <span class="tab-icon">◔</span>
+        <span>Resumen</span>
+      </button>
+      <button class="tab-btn" data-view="transactions" onclick="switchView('transactions')">
+        <span class="tab-icon">☰</span>
+        <span>Movimientos</span>
+      </button>
+      <button class="tab-btn" data-view="accounts" onclick="switchView('accounts')">
+        <span class="tab-icon">◫</span>
+        <span>Cuentas</span>
+      </button>
+      <button class="tab-btn" data-view="settings" onclick="switchView('settings')">
+        <span class="tab-icon">⚙</span>
+        <span>Ajustes</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL NUEVO MOVIMIENTO -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Nuevo movimiento</h2>
+        <button class="close-btn" onclick="closeAddModal()">✕</button>
+      </div>
+
+      <div class="segmented" style="grid-template-columns: 1fr 1fr;">
+        <button id="typeBtnIncome" onclick="setModalType('income')">Ingreso</button>
+        <button id="typeBtnExpense" class="active" onclick="setModalType('expense')">Egreso</button>
+      </div>
+
+      <button type="button" id="btnScanInsideAdd" class="btn-add-item" style="margin-bottom:14px; padding:11px 12px;" onclick="closeAddModal(); switchView('scanner');">
+        ⊡ Escanear factura con Gemini (Auto-completar egreso)
+      </button>
+
+      <div class="form-group">
+        <label for="txMerchant">Comercio / Concepto</label>
+        <input type="text" id="txMerchant" class="input" placeholder="Ej. Salario, Supermercado..." />
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="txAmount">Monto</label>
+          <input type="number" id="txAmount" class="input" step="0.01" min="0" placeholder="0.00" />
+        </div>
+        <div class="form-group">
+          <label for="txInputCurrency">Moneda</label>
+          <select id="txInputCurrency">
+            <option value="USD">$ (USD)</option>
+            <option value="VES">Bs. (BCV)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="txDate">Fecha</label>
+        <input type="date" id="txDate" class="input" />
+      </div>
+
+      <div class="form-group">
+        <label for="txCategory">Categoría</label>
+        <select id="txCategory"></select>
+      </div>
+
+      <div class="form-group">
+        <label for="txPayMethod">Método de pago</label>
+        <select id="txPayMethod" onchange="onPaymentMethodChange('tx')">
+          <option value="Pago Móvil">📱 Pago Móvil</option>
+          <option value="Débito">💳 Débito</option>
+          <option value="Binance/Cripto">🪙 Binance / Cripto</option>
+          <option value="Efectivo">💵 Efectivo (Dólar USD)</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="txBankGroup">
+        <label for="txBank">Banco</label>
+        <select id="txBank"></select>
+      </div>
+
+      <div class="form-group" id="txCryptoGroup" style="display:none;">
+        <label for="txCrypto">Criptomoneda</label>
+        <select id="txCrypto">
+          <option value="USDT">USDT (Tether)</option>
+          <option value="USDC">USDC</option>
+        </select>
+      </div>
+
+      <div class="breakdown-box" id="txBreakdownBox">
+        <label style="display:block; font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">
+          Desglose del egreso (opcional: productos o servicios)
+        </label>
+        <div id="txBreakdownRows"></div>
+        <button type="button" class="btn-add-item" onclick="addBreakdownRow('tx')">+ Agregar producto o servicio</button>
+      </div>
+
+      <button class="btn-primary" onclick="saveManualTransaction()">Guardar movimiento</button>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE Y DESGLOSE DE MOVIMIENTO -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="detailTitle">Detalle del movimiento</h2>
+        <button class="close-btn" onclick="closeDetailModal()">✕</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CAMBIO DE CAPITAL (USD/CRIPTO <-> BS) -->
+  <div class="modal-backdrop" id="exchangeModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Cambio de Capital (USD/Cripto ⇄ Bs.)</h2>
+        <button class="close-btn" onclick="closeExchangeModal()">✕</button>
+      </div>
+
+      <div class="segmented" style="grid-template-columns: 1fr 1fr;">
+        <button id="exBtnSell" class="active" onclick="setExchangeType('sell')">Vender USD/Cripto → Bs.</button>
+        <button id="exBtnBuy" onclick="setExchangeType('buy')">Comprar USD/Cripto ← Bs.</button>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="exAsset">Activo</label>
+          <select id="exAsset">
+            <option value="Efectivo USD">💵 Efectivo (Dólar USD)</option>
+            <option value="USDT">🪙 Cripto USDT</option>
+            <option value="USDC">🪙 Cripto USDC</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="exRate">Tasa aplicada (Bs./$)</label>
+          <input type="number" id="exRate" class="input" step="0.01" min="0.01" oninput="onExchangeInput('rate')" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="exAmountUSD" id="exAmountLabel">Monto en USD / Cripto</label>
+          <input type="number" id="exAmountUSD" class="input" step="0.01" min="0" placeholder="0.00" oninput="onExchangeInput('usd')" />
+        </div>
+        <div class="form-group">
+          <label for="exAmountVES" id="exVESLabel">Equivalente en Bs.</label>
+          <input type="number" id="exAmountVES" class="input" step="0.01" min="0" placeholder="0.00" oninput="onExchangeInput('ves')" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="exBank">Banco destino / origen (Bs.)</label>
+          <select id="exBank"></select>
+        </div>
+        <div class="form-group">
+          <label for="exDate">Fecha</label>
+          <input type="date" id="exDate" class="input" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="exNotes">Motivo / Nota (opcional)</label>
+        <input type="text" id="exNotes" class="input" placeholder="Ej. Para compras de la semana..." />
+      </div>
+
+      <button class="btn-primary" onclick="saveExchange()">Registrar cambio</button>
+    </div>
+  </div>
+
+  <!-- MODAL BIENVENIDA / ONBOARDING -->
+  <div class="modal-backdrop" id="onboardingModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Bienvenido a Finanzas</h2>
+      </div>
+      <p style="font-size:13.5px; color:var(--text-secondary); margin-top:0;">
+        Personaliza tu perfil, elige tus bancos y billeteras cripto, o inicia sesión con Google para respaldar tus datos cada mes en Google Sheets.
+      </p>
+
+      <div class="form-group">
+        <label for="onboardName">Tu nombre o seudónimo</label>
+        <input type="text" id="onboardName" class="input" placeholder="Ej. Victor, Cartera Personal..." />
+      </div>
+
+      <div class="form-group">
+        <label>Bancos que utilizas (Bs.)</label>
+        <div class="chip-grid" id="onboardBankChips"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Billeteras Cripto / Divisas</label>
+        <div class="chip-grid" id="onboardCryptoChips"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Efectivo</label>
+        <div class="chip-grid" id="onboardCashChips"></div>
+      </div>
+
+      <button class="btn-primary" onclick="completeOnboarding()">Comenzar a usar la app</button>
+    </div>
+  </div>
+
+  <!-- MODAL GESTIONAR MÉTODOS Y SALDOS -->
+  <div class="modal-backdrop" id="manageMethodsModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Gestionar métodos y saldos</h2>
+        <button class="close-btn" onclick="closeManageMethodsModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-secondary); margin-top:0;">
+        Activa o desactiva tus cuentas y ajusta el saldo inicial de cada método.
+      </p>
+      <div id="manageMethodsList" style="margin-bottom:14px;"></div>
+
+      <div class="breakdown-box">
+        <label style="display:block; font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">
+          Agregar otro método personalizado
+        </label>
+        <div class="row-2" style="margin-bottom:8px;">
+          <input type="text" id="customMethodName" class="input" placeholder="Ej. Coco, Kontigo, Zelle..." />
+          <select id="customMethodType">
+            <option value="crypto">Cripto / USD ($)</option>
+            <option value="bank">Banco (Bs.)</option>
+            <option value="cash">Efectivo ($)</option>
+          </select>
+        </div>
+        <button type="button" class="btn-add-item" onclick="addCustomMethod()">+ Agregar método</button>
+      </div>
+
+      <button class="btn-primary" onclick="closeManageMethodsModal()">Listo</button>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE DE CUENTA / MÉTODO -->
+  <div class="modal-backdrop" id="accountDetailModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="accountDetailTitle">Movimientos de cuenta</h2>
+        <button class="close-btn" onclick="closeAccountDetailModal()">✕</button>
+      </div>
+      <div id="accountDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PERMISO GOOGLE SHEETS -->
+  <div class="modal-backdrop" id="googlePermissionModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Permiso de Google Sheets</h2>
+        <button class="close-btn" onclick="closeGooglePermissionModal()">✕</button>
+      </div>
+      <p style="font-size:14px; color:var(--text); margin-top:0;">
+        A continuación seleccionarás tu cuenta de Google.
+      </p>
+      <div class="breakdown-box" style="font-size:13px; color:var(--text-secondary);">
+        Para realizar la <strong>copia de respaldo automática al final de cada mes</strong> y enviarla a tu hoja de cálculo de Google (Google Sheets), aprueba el permiso cuando Google te lo solicite. Este acceso se utiliza <strong>únicamente</strong> para crear y actualizar tu hoja de respaldo mensual.
+      </div>
+      <div class="row-2">
+        <button class="btn-secondary" onclick="closeGooglePermissionModal()">Cancelar</button>
+        <button class="btn-primary" onclick="proceedGoogleOAuth()">Continuar con Google</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'finanzas_apple_tx_v1';
+    const SETTINGS_KEY = 'finanzas_apple_settings_v1';
+    const EXCHANGES_KEY = 'finanzas_apple_exchanges_v1';
+    const PROFILE_KEY = 'finanzas_apple_profile_v1';
+
+    const PRESET_BANKS = [
+      'Mercantil', 'Banesco', 'Banco de Venezuela (BDV)', 'BBVA Provincial',
+      'Bancamiga', 'BNC (Banco Nacional de Crédito)', 'Banco del Tesoro', 'Banplus'
+    ];
+    const PRESET_CRYPTO = [
+      'Binance (USDT)', 'Binance (USDC)', 'Coco', 'Kontigo', 'El Dorado', 'Airtm', 'Zinli'
+    ];
+    const PRESET_CASH = ['Efectivo (Dólar USD)'];
+
+    const INCOME_CATS = ['Salario', 'Freelance', 'Inversiones', 'Ventas', 'Otros'];
+    const EXPENSE_CATS = ['Alimentación', 'Compras', 'Transporte', 'Servicios', 'Salud', 'Entretenimiento', 'Otros'];
+
+    const VE_BANKS = [
+      'Banco de Venezuela (BDV)',
+      'Banesco',
+      'Mercantil',
+      'BBVA Provincial',
+      'Bancamiga',
+      'BNC (Banco Nacional de Crédito)',
+      'Banco del Tesoro',
+      'Banplus',
+      'Banco Exterior',
+      'Banco Plaza',
+      'BFC (Banco Fondo Común)',
+      '100% Banco',
+      'Bancaribe',
+      'Banco Activo',
+      'Banco Caroní',
+      'Banco Sofitasa',
+      'Bancrecer',
+      'Bangente',
+      'Mi Banco',
+      'DelSur',
+      'Banco Venezolano de Crédito (BVC)',
+      'Banco Agrícola de Venezuela',
+      'FANB (Banco Fuerza Armada)',
+      'Otro banco'
+    ];
+
+    const CAT_ICONS = {
+      'Salario': '💼', 'Freelance': '💻', 'Inversiones': '📈', 'Ventas': '🏷️',
+      'Alimentación': '🍔', 'Compras': '🛍️', 'Transporte': '🚗', 'Servicios': '💡',
+      'Salud': '💊', 'Entretenimiento': '🎬', 'Otros': '📦'
+    };
+
+    let state = {
+      period: 'monthly', // weekly | monthly | annual
+      anchorDate: new Date(),
+      txFilter: 'all',
+      modalType: 'expense',
+      chartMode: 'bars', // bars | line | net | horizontal
+      exchangeType: 'sell', // sell | buy
+      lastExchangeField: 'usd',
+      transactions: [],
+      exchanges: [],
+      profile: {
+        completed: false,
+        name: '',
+        methods: [
+          { id: 'm_bdv', name: 'Banco de Venezuela (BDV)', kind: 'bank', currency: 'VES', initialBalance: 0 },
+          { id: 'm_banesco', name: 'Banesco', kind: 'bank', currency: 'VES', initialBalance: 0 },
+          { id: 'm_binance', name: 'Binance (USDT)', kind: 'crypto', currency: 'USD', initialBalance: 0 },
+          { id: 'm_cash', name: 'Efectivo (Dólar USD)', kind: 'cash', currency: 'USD', initialBalance: 0 }
+        ]
+      },
+      google: {
+        clientId: '',
+        accessToken: '',
+        email: '',
+        name: '',
+        spreadsheetId: '',
+        lastBackedUpMonth: ''
+      },
+      settings: {
+        geminiKey: '',
+        geminiModel: 'gemini-3.8-flash',
+        displayCurrency: 'USD', // USD | VES
+        bcvRate: 50.00,
+        bcvUpdatedAt: '',
+        dark: false
+      },
+      pendingImageBase64: null,
+      pendingImageMime: null,
+      pendingImageUrl: null
+    };
+
+    function init() {
+      const savedTx = localStorage.getItem(STORAGE_KEY);
+      const savedSettings = localStorage.getItem(SETTINGS_KEY);
+      const savedEx = localStorage.getItem(EXCHANGES_KEY);
+
+      if (savedSettings) {
+        state.settings = { ...state.settings, ...JSON.parse(savedSettings) };
+      }
+      if (!['USD', 'VES'].includes(state.settings.displayCurrency)) {
+        state.settings.displayCurrency = 'USD';
+      }
+      if (!state.settings.bcvRate || state.settings.bcvRate <= 0) {
+        state.settings.bcvRate = 50.00;
+      }
+      if (state.settings.dark) document.body.classList.add('dark');
+
+      if (savedTx) {
+        state.transactions = JSON.parse(savedTx);
+      } else {
+        loadSampleData(true);
+      }
+
+      if (savedEx) {
+        state.exchanges = JSON.parse(savedEx);
+      }
+
+      const savedProfile = localStorage.getItem(PROFILE_KEY);
+      if (savedProfile) {
+        state.profile = { ...state.profile, ...JSON.parse(savedProfile) };
+      }
+      const savedGoogle = localStorage.getItem('finanzas_apple_google_v1');
+      if (savedGoogle) {
+        state.google = { ...state.google, ...JSON.parse(savedGoogle) };
+      }
+
+      const bankOptions = VE_BANKS.map(b => `<option value="${b}">${b}</option>`).join('');
+      ['txBank', 'scanBank', 'exBank'].forEach(id => {
+        document.getElementById(id).innerHTML = bankOptions;
+      });
+
+      document.getElementById('geminiKeyInput').value = state.settings.geminiKey || '';
+      const modelSelect = document.getElementById('geminiModelSelect');
+      const savedModel = state.settings.geminiModel || 'gemini-3.8-flash';
+      if (savedModel === 'gemini-2.5-flash' || savedModel === 'gemini-2.0-flash') {
+        state.settings.geminiModel = 'gemini-3.8-flash';
+      }
+      if (![...modelSelect.options].some(o => o.value === state.settings.geminiModel)) {
+        const opt = document.createElement('option');
+        opt.value = state.settings.geminiModel;
+        opt.textContent = state.settings.geminiModel;
+        modelSelect.appendChild(opt);
+      }
+      modelSelect.value = state.settings.geminiModel;
+      document.getElementById('currencySelect').value = state.settings.displayCurrency;
+      document.getElementById('bcvManualInput').value = Number(state.settings.bcvRate).toFixed(2);
+      document.getElementById('txDate').value = toISODate(new Date());
+      document.getElementById('scanDate').value = toISODate(new Date());
+
+      document.addEventListener('click', (e) => {
+        const menu = document.getElementById('chartMenu');
+        if (menu && !e.target.closest('.card-header-row')) {
+          menu.classList.remove('open');
+        }
+      });
+
+      setModalType('expense');
+      onPaymentMethodChange('tx');
+      onPaymentMethodChange('scan');
+      updateCurrencyUI();
+      updateProfileUI();
+      updateGoogleUI();
+      renderAll();
+      fetchBCVRate(false);
+
+      if (!state.profile.completed) {
+        openOnboardingModal();
+      } else {
+        checkMonthlyAutoBackup();
+      }
+    }
+
+    function toISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseISODate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function convertAmount(amountUSD, targetCurrency = state.settings.displayCurrency) {
+      return targetCurrency === 'VES' ? amountUSD * state.settings.bcvRate : amountUSD;
+    }
+
+    function formatCurrencyValue(amount, currencyCode) {
+      const prefix = currencyCode === 'VES' ? 'Bs. ' : '$';
+      const abs = Math.abs(amount).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return (amount < 0 ? '-' : '') + prefix + abs;
+    }
+
+    function formatMoney(amountUSD) {
+      const converted = convertAmount(amountUSD, state.settings.displayCurrency);
+      return formatCurrencyValue(converted, state.settings.displayCurrency);
+    }
+
+    function formatAltMoney(amountUSD) {
+      const alt = state.settings.displayCurrency === 'VES' ? 'USD' : 'VES';
+      const converted = convertAmount(amountUSD, alt);
+      return formatCurrencyValue(converted, alt);
+    }
+
+    function toggleDisplayCurrency() {
+      state.settings.displayCurrency = state.settings.displayCurrency === 'USD' ? 'VES' : 'USD';
+      document.getElementById('currencySelect').value = state.settings.displayCurrency;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+      updateCurrencyUI();
+      renderAll();
+      showToast(state.settings.displayCurrency === 'VES' ? 'Mostrando en Bolívares (BCV)' : 'Mostrando en Dólares ($)');
+    }
+
+    function updateCurrencyUI() {
+      const isVES = state.settings.displayCurrency === 'VES';
+      document.getElementById('currPillUSD').classList.toggle('active', !isVES);
+      document.getElementById('currPillVES').classList.toggle('active', isVES);
+      document.getElementById('bcvRateLabel').textContent = `Tasa BCV: 1 $ = ${Number(state.settings.bcvRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
+      document.getElementById('bcvUpdatedLabel').textContent = state.settings.bcvUpdatedAt
+        ? `Actualizado: ${state.settings.bcvUpdatedAt}`
+        : 'Tasa de referencia local (pulsa Actualizar)';
+    }
+
+    async function fetchBCVRate(notify = false) {
+      const btn = document.getElementById('bcvRefreshBtn');
+      btn.disabled = true;
+      btn.textContent = 'Actualizando...';
+
+      let rate = null;
+      let sourceDate = '';
+
+      try {
+        const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.promedio > 0) {
+            rate = Number(data.promedio);
+            sourceDate = data.fechaActualizacion
+              ? new Date(data.fechaActualizacion).toLocaleString('es-VE', { dateStyle: 'short', timeStyle: 'short' })
+              : new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+          }
+        }
+      } catch (_) {}
+
+      if (!rate) {
+        try {
+          const res2 = await fetch('https://pydolarve.org/api/v1/dollar?page=bcv');
+          if (res2.ok) {
+            const data2 = await res2.json();
+            const usdPrice = data2?.monitors?.usd?.price;
+            if (usdPrice > 0) {
+              rate = Number(usdPrice);
+              sourceDate = new Date().toLocaleString('es-VE', { dateStyle: 'short', timeStyle: 'short' });
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (!rate) {
+        try {
+          const res3 = await fetch('https://open.er-api.com/v6/latest/USD');
+          if (res3.ok) {
+            const data3 = await res3.json();
+            if (data3?.rates?.VES > 0) {
+              rate = Number(data3.rates.VES);
+              sourceDate = new Date().toLocaleString('es-VE', { dateStyle: 'short', timeStyle: 'short' });
+            }
+          }
+        } catch (_) {}
+      }
+
+      btn.disabled = false;
+      btn.textContent = '↻ Actualizar';
+
+      if (rate && rate > 0) {
+        state.settings.bcvRate = rate;
+        state.settings.bcvUpdatedAt = sourceDate + ' (BCV)';
+        document.getElementById('bcvManualInput').value = rate.toFixed(2);
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+        updateCurrencyUI();
+        renderAll();
+        if (notify) showToast(`Tasa BCV actualizada: ${rate.toFixed(2)} Bs./$`);
+      } else {
+        updateCurrencyUI();
+        if (notify) showToast('No se pudo conectar al BCV. Puedes ingresarla manual en Ajustes.');
+      }
+    }
+
+    function saveManualBCVRate() {
+      const val = parseFloat(document.getElementById('bcvManualInput').value);
+      if (isNaN(val) || val <= 0) {
+        showToast('Ingresa una tasa BCV válida');
+        return;
+      }
+      state.settings.bcvRate = val;
+      state.settings.bcvUpdatedAt = new Date().toLocaleString('es-VE', { dateStyle: 'short', timeStyle: 'short' }) + ' (Manual)';
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+      updateCurrencyUI();
+      renderAll();
+      showToast('Tasa BCV manual guardada');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function saveTransactions() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.transactions));
+    }
+
+    async function fetchAvailableGeminiModels() {
+      const key = document.getElementById('geminiKeyInput').value.trim() || state.settings.geminiKey;
+      if (!key) {
+        showToast('Ingresa tu Gemini API Key primero');
+        return;
+      }
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || 'Error al consultar modelos');
+        const models = (data.models || [])
+          .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+          .map(m => m.name.replace(/^models\//, ''))
+          .filter(name => name.includes('gemini'));
+        if (!models.length) throw new Error('No se encontraron modelos compatibles');
+
+        const sel = document.getElementById('geminiModelSelect');
+        const current = sel.value;
+        sel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
+        sel.value = models.includes(current) ? current : models[0];
+        state.settings.geminiModel = sel.value;
+        state.settings.geminiKey = key;
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+        showToast(`${models.length} modelos detectados`);
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
+    }
+
+    function saveSettings() {
+      state.settings.geminiKey = document.getElementById('geminiKeyInput').value.trim();
+      state.settings.geminiModel = document.getElementById('geminiModelSelect').value;
+      state.settings.displayCurrency = document.getElementById('currencySelect').value;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+      updateCurrencyUI();
+      renderAll();
+      showToast('Configuración guardada');
+    }
+
+    function toggleDarkMode() {
+      state.settings.dark = !state.settings.dark;
+      document.body.classList.toggle('dark', state.settings.dark);
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+
+      const titles = {
+        dashboard: ['Resumen', 'Balance semanal, mensual y anual'],
+        transactions: ['Movimientos', 'Historial completo'],
+        accounts: ['Cuentas', 'Saldos por método y bancos'],
+        scanner: ['Escanear Factura', 'Extracción inteligente con Gemini'],
+        settings: ['Ajustes', 'API Key, Google Sheets y preferencias']
+      };
+      document.getElementById('pageTitle').textContent = titles[viewName][0];
+      document.getElementById('pageSubtitle').textContent = titles[viewName][1];
+    }
+
+    function setPeriod(period) {
+      state.period = period;
+      document.querySelectorAll('#periodSegmented button').forEach(b => {
+        b.classList.toggle('active', b.dataset.period === period);
+      });
+      renderDashboard();
+    }
+
+    function shiftPeriod(delta) {
+      const d = new Date(state.anchorDate);
+      if (state.period === 'weekly') d.setDate(d.getDate() + delta * 7);
+      else if (state.period === 'monthly') d.setMonth(d.getMonth() + delta);
+      else d.setFullYear(d.getFullYear() + delta);
+      state.anchorDate = d;
+      renderDashboard();
+    }
+
+    function getPeriodRange() {
+      const d = new Date(state.anchorDate);
+      d.setHours(0, 0, 0, 0);
+      if (state.period === 'weekly') {
+        const day = d.getDay();
+        const diffToMon = (day === 0 ? -6 : 1 - day);
+        const start = new Date(d);
+        start.setDate(d.getDate() + diffToMon);
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        end.setHours(23, 59, 59, 999);
+        const label = `${start.getDate()} ${start.toLocaleDateString('es-ES', { month: 'short' })} — ${end.getDate()} ${end.toLocaleDateString('es-ES', { month: 'short', year: 'numeric' })}`;
+        return { start, end, label };
+      }
+      if (state.period === 'monthly') {
+        const start = new Date(d.getFullYear(), d.getMonth(), 1);
+        const end = new Date(d.getFullYear(), d.getMonth() + 1, 0, 23, 59, 59, 999);
+        const label = start.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+        return { start, end, label };
+      }
+      const start = new Date(d.getFullYear(), 0, 1);
+      const end = new Date(d.getFullYear(), 11, 31, 23, 59, 59, 999);
+      return { start, end, label: `Año ${d.getFullYear()}` };
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderTransactions();
+      renderExchanges();
+      renderAccountBalances();
+    }
+
+    function renderDashboard() {
+      const { start, end, label } = getPeriodRange();
+      document.getElementById('periodLabel').textContent = label;
+
+      const filtered = state.transactions.filter(t => {
+        const td = parseISODate(t.date);
+        return td >= start && td <= end;
+      });
+
+      const income = filtered.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+      const expense = filtered.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+      const balance = income - expense;
+
+      const balEl = document.getElementById('balanceAmount');
+      balEl.textContent = formatMoney(balance);
+      balEl.className = 'balance-amount ' + (balance >= 0 ? 'balance-positive' : 'balance-negative');
+      document.getElementById('balanceEquiv').textContent = `Equivalente: ≈ ${formatAltMoney(balance)}`;
+
+      document.getElementById('totalIncome').textContent = formatMoney(income);
+      document.getElementById('totalExpense').textContent = formatMoney(expense);
+
+      renderChart(filtered, start);
+      renderCategories(filtered, expense);
+
+      const recent = [...filtered].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+      renderTxList(document.getElementById('recentList'), recent, 'No hay movimientos en este período.');
+    }
+
+    function toggleChartMenu(e) {
+      e.stopPropagation();
+      document.getElementById('chartMenu').classList.toggle('open');
+    }
+
+    function setChartMode(mode) {
+      state.chartMode = mode;
+      document.querySelectorAll('#chartMenu button').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('active', active);
+        btn.querySelector('span').textContent = active ? '✓' : '';
+      });
+      document.getElementById('chartMenu').classList.remove('open');
+      renderDashboard();
+    }
+
+    function renderChart(filtered, start) {
+      const chart = document.getElementById('chartContainer');
+      const legend = document.getElementById('chartLegend');
+      let buckets = [];
+
+      if (state.period === 'weekly') {
+        const days = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+        buckets = days.map((lbl, idx) => {
+          const d = new Date(start);
+          d.setDate(start.getDate() + idx);
+          const iso = toISODate(d);
+          const items = filtered.filter(t => t.date === iso);
+          return {
+            label: lbl,
+            inc: items.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0),
+            exp: items.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0)
+          };
+        });
+      } else if (state.period === 'monthly') {
+        buckets = ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5'].map(lbl => ({ label: lbl, inc: 0, exp: 0 }));
+        filtered.forEach(t => {
+          const day = parseISODate(t.date).getDate();
+          const idx = Math.min(4, Math.floor((day - 1) / 7));
+          if (t.type === 'income') buckets[idx].inc += t.amount;
+          else buckets[idx].exp += t.amount;
+        });
+      } else {
+        const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        buckets = months.map(lbl => ({ label: lbl, inc: 0, exp: 0 }));
+        filtered.forEach(t => {
+          const m = parseISODate(t.date).getMonth();
+          if (t.type === 'income') buckets[m].inc += t.amount;
+          else buckets[m].exp += t.amount;
+        });
+      }
+
+      if (state.chartMode === 'line') {
+        legend.innerHTML = '<span><span class="dot dot-green"></span> Ingresos</span><span><span class="dot dot-red"></span> Egresos</span>';
+        const maxVal = Math.max(1, ...buckets.flatMap(b => [b.inc, b.exp]));
+        const w = 440, h = 140, pad = 22;
+        const stepX = buckets.length > 1 ? (w - pad * 2) / (buckets.length - 1) : 0;
+        const pt = (val, idx) => {
+          const x = pad + idx * stepX;
+          const y = h - 24 - ((val / maxVal) * (h - 40));
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        };
+        const incPoints = buckets.map((b, i) => pt(b.inc, i)).join(' ');
+        const expPoints = buckets.map((b, i) => pt(b.exp, i)).join(' ');
+        const labels = buckets.map((b, i) => `<text x="${(pad + i * stepX).toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="10" fill="var(--text-secondary)">${b.label}</text>`).join('');
+        const dots = buckets.map((b, i) => {
+          const [ix, iy] = pt(b.inc, i).split(',');
+          const [ex, ey] = pt(b.exp, i).split(',');
+          return `<circle cx="${ix}" cy="${iy}" r="3.5" fill="var(--green)"/><circle cx="${ex}" cy="${ey}" r="3.5" fill="var(--red)"/>`;
+        }).join('');
+        chart.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:150px; display:block;">
+          <polyline fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${incPoints}"/>
+          <polyline fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${expPoints}"/>
+          ${dots}${labels}
+        </svg>`;
+        return;
+      }
+
+      if (state.chartMode === 'net') {
+        legend.innerHTML = '<span><span class="dot dot-green"></span> Superávit</span><span><span class="dot dot-red"></span> Déficit</span>';
+        const maxNet = Math.max(1, ...buckets.map(b => Math.abs(b.inc - b.exp)));
+        chart.innerHTML = `<div class="bar-chart">${buckets.map(b => {
+          const net = b.inc - b.exp;
+          const bh = Math.max(4, Math.round((Math.abs(net) / maxNet) * 114));
+          const cls = net >= 0 ? 'income' : 'expense';
+          return `<div class="bar-group"><div class="bars"><div class="bar ${cls}" style="width:14px; height:${net !== 0 ? bh : 4}px" title="Balance: ${formatMoney(net)}"></div></div><div class="bar-label">${b.label}</div></div>`;
+        }).join('')}</div>`;
+        return;
+      }
+
+      if (state.chartMode === 'horizontal') {
+        legend.innerHTML = '<span><span class="dot dot-green"></span> Ingresos</span><span><span class="dot dot-red"></span> Egresos</span>';
+        const totalInc = buckets.reduce((s, b) => s + b.inc, 0);
+        const totalExp = buckets.reduce((s, b) => s + b.exp, 0);
+        const maxT = Math.max(1, totalInc, totalExp);
+        chart.innerHTML = `
+          <div style="padding:8px 0;">
+            <div class="cat-row">
+              <div class="cat-head"><span>Ingresos totales</span><span class="text-green">${formatMoney(totalInc)}</span></div>
+              <div class="cat-track" style="height:12px;"><div class="cat-fill" style="width:${Math.round((totalInc/maxT)*100)}%; background:var(--green)"></div></div>
+            </div>
+            <div class="cat-row" style="margin-top:14px;">
+              <div class="cat-head"><span>Egresos totales</span><span class="text-red">${formatMoney(totalExp)}</span></div>
+              <div class="cat-track" style="height:12px;"><div class="cat-fill" style="width:${Math.round((totalExp/maxT)*100)}%; background:var(--red)"></div></div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      legend.innerHTML = '<span><span class="dot dot-green"></span> Ingresos</span><span><span class="dot dot-red"></span> Egresos</span>';
+      const maxVal = Math.max(1, ...buckets.flatMap(b => [b.inc, b.exp]));
+      chart.innerHTML = `<div class="bar-chart">${buckets.map(b => {
+        const ih = Math.max(3, Math.round((b.inc / maxVal) * 116));
+        const eh = Math.max(3, Math.round((b.exp / maxVal) * 116));
+        return `
+          <div class="bar-group">
+            <div class="bars">
+              <div class="bar income" style="height:${b.inc ? ih : 3}px" title="Ingresos: ${formatMoney(b.inc)}"></div>
+              <div class="bar expense" style="height:${b.exp ? eh : 3}px" title="Egresos: ${formatMoney(b.exp)}"></div>
+            </div>
+            <div class="bar-label">${b.label}</div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function renderCategories(filtered, totalExpense) {
+      const container = document.getElementById('categoryBreakdown');
+      const map = {};
+      filtered.filter(t => t.type === 'expense').forEach(t => {
+        map[t.category] = (map[t.category] || 0) + t.amount;
+      });
+      const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) {
+        container.innerHTML = '<div class="empty-state">Sin egresos registrados en este período.</div>';
+        return;
+      }
+      const colors = ['#007AFF', '#5856D6', '#FF9500', '#AF52DE', '#FF3B30', '#5AC8FA', '#34C759'];
+      container.innerHTML = entries.map(([cat, amt], i) => {
+        const pct = totalExpense > 0 ? Math.round((amt / totalExpense) * 100) : 0;
+        return `
+          <div class="cat-row">
+            <div class="cat-head">
+              <span>${CAT_ICONS[cat] || '📦'} ${cat}</span>
+              <span>${formatMoney(amt)} (${pct}%)</span>
+            </div>
+            <div class="cat-track">
+              <div class="cat-fill" style="width:${pct}%; background:${colors[i % colors.length]}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setTxFilter(filter) {
+      state.txFilter = filter;
+      ['all', 'income', 'expense'].forEach(f => {
+        document.getElementById('filter-' + f).classList.toggle('active', f === filter);
+      });
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const list = state.transactions
+        .filter(t => state.txFilter === 'all' || t.type === state.txFilter)
+        .filter(t => !q || t.merchant.toLowerCase().includes(q) || t.category.toLowerCase().includes(q))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      renderTxList(document.getElementById('fullTxList'), list, 'No se encontraron movimientos.');
+    }
+
+    function formatMethodLabel(t) {
+      if (!t.paymentMethod) return '';
+      if ((t.paymentMethod === 'Pago Móvil' || t.paymentMethod === 'Débito') && t.paymentDetail) {
+        return `${t.paymentMethod} • ${t.paymentDetail}`;
+      }
+      if (t.paymentMethod === 'Binance/Cripto') {
+        return `Binance / ${t.paymentDetail || 'USDT'}`;
+      }
+      if (t.paymentMethod === 'Efectivo') {
+        return 'Efectivo USD';
+      }
+      return t.paymentMethod;
+    }
+
+    function renderTxList(container, items, emptyText) {
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state">${emptyText}</div>`;
+        return;
+      }
+      container.innerHTML = items.map(t => {
+        const methodStr = formatMethodLabel(t);
+        const itemCount = Array.isArray(t.items) && t.items.length ? ` • ${t.items.length} ítems` : '';
+        return `
+        <div class="tx-item clickable" onclick="openDetailModal('${t.id}')">
+          <div class="tx-left">
+            <div class="tx-icon">${CAT_ICONS[t.category] || '💳'}</div>
+            <div class="tx-info">
+              <div class="tx-title">${escapeHtml(t.merchant)}</div>
+              <div class="tx-meta">${t.category} • ${t.date}${t.fromReceipt ? ' • 🧾 Factura' : ''}${itemCount}</div>
+              ${methodStr ? `<div class="method-pill">${escapeHtml(methodStr)}</div>` : ''}
+            </div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amount ${t.type === 'income' ? 'text-green' : 'text-red'}">
+              ${t.type === 'income' ? '+' : '-'}${formatMoney(t.amount)}
+            </div>
+            <button class="tx-delete" onclick="event.stopPropagation(); deleteTransaction('${t.id}')">Eliminar</button>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function openDetailModal(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('detailTitle').textContent = tx.merchant;
+      const methodStr = formatMethodLabel(tx) || 'No especificado';
+      const itemsHtml = (Array.isArray(tx.items) && tx.items.length)
+        ? tx.items.map(it => `
+            <div class="detail-item-row">
+              <span>${escapeHtml(it.name)}</span>
+              <strong>${formatMoney(it.amount)}</strong>
+            </div>
+          `).join('')
+        : '<div style="font-size:13px; color:var(--text-secondary);">Sin desglose de productos registrado.</div>';
+
+      document.getElementById('detailBody').innerHTML = `
+        <div class="summary-pill" style="margin-bottom:14px;">
+          <div class="label">${tx.type === 'income' ? 'Ingreso' : 'Egreso'} • ${tx.date}</div>
+          <div class="value ${tx.type === 'income' ? 'text-green' : 'text-red'}" style="font-size:24px;">
+            ${tx.type === 'income' ? '+' : '-'}${formatMoney(tx.amount)}
+          </div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Equivalente: ≈ ${formatAltMoney(tx.amount)}</div>
+        </div>
+        <div class="detail-item-row"><span style="color:var(--text-secondary)">Categoría</span><strong>${escapeHtml(tx.category)}</strong></div>
+        <div class="detail-item-row"><span style="color:var(--text-secondary)">Método de pago</span><strong>${escapeHtml(methodStr)}</strong></div>
+        <div class="detail-item-row"><span style="color:var(--text-secondary)">Origen</span><strong>${tx.fromReceipt ? '🧾 Escaneo de factura' : '✍️ Registro manual'}</strong></div>
+        <div style="margin-top:16px;">
+          <div class="card-title">Desglose del gasto / productos</div>
+          <div class="breakdown-box" style="margin-bottom:0;">${itemsHtml}</div>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function deleteTransaction(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveTransactions();
+      renderAll();
+      showToast('Movimiento eliminado');
+    }
+
+    function onPaymentMethodChange(prefix) {
+      const method = document.getElementById(prefix + 'PayMethod').value;
+      document.getElementById(prefix + 'BankGroup').style.display =
+        (method === 'Pago Móvil' || method === 'Débito') ? 'block' : 'none';
+      document.getElementById(prefix + 'CryptoGroup').style.display =
+        (method === 'Binance/Cripto') ? 'block' : 'none';
+    }
+
+    function getPaymentData(prefix) {
+      const method = document.getElementById(prefix + 'PayMethod').value;
+      let detail = '';
+      if (method === 'Pago Móvil' || method === 'Débito') {
+        detail = document.getElementById(prefix + 'Bank').value;
+      } else if (method === 'Binance/Cripto') {
+        detail = document.getElementById(prefix + 'Crypto').value || 'USDT';
+      } else if (method === 'Efectivo') {
+        detail = 'Dólar USD';
+      }
+      return { paymentMethod: method, paymentDetail: detail };
+    }
+
+    function addBreakdownRow(prefix, name = '', amount = '') {
+      const container = document.getElementById(prefix + 'BreakdownRows');
+      const row = document.createElement('div');
+      row.className = 'breakdown-row';
+      row.innerHTML = `
+        <input type="text" class="input item-name" placeholder="Producto / servicio" value="${escapeHtml(String(name))}" />
+        <input type="number" class="input item-amt" step="0.01" min="0" placeholder="0.00" value="${amount !== '' && amount != null ? amount : ''}" />
+        <button type="button" class="btn-remove-item" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function clearBreakdownRows(prefix) {
+      document.getElementById(prefix + 'BreakdownRows').innerHTML = '';
+    }
+
+    function readBreakdownRows(prefix, inputCurrency) {
+      const rows = document.querySelectorAll(`#${prefix}BreakdownRows .breakdown-row`);
+      const items = [];
+      rows.forEach(r => {
+        const name = r.querySelector('.item-name').value.trim();
+        const raw = parseFloat(r.querySelector('.item-amt').value);
+        if (name && !isNaN(raw) && raw > 0) {
+          const amtUSD = inputCurrency === 'VES' ? (raw / state.settings.bcvRate) : raw;
+          items.push({ name, amount: amtUSD });
+        }
+      });
+      return items;
+    }
+
+    function openAddModal() {
+      document.getElementById('addModal').classList.add('open');
+      document.getElementById('txMerchant').value = '';
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txInputCurrency').value = state.settings.displayCurrency;
+      document.getElementById('txDate').value = toISODate(new Date());
+      clearBreakdownRows('tx');
+      onPaymentMethodChange('tx');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.remove('open');
+    }
+
+    function setModalType(type) {
+      state.modalType = type;
+      document.getElementById('typeBtnIncome').classList.toggle('active', type === 'income');
+      document.getElementById('typeBtnExpense').classList.toggle('active', type === 'expense');
+      document.getElementById('txBreakdownBox').style.display = type === 'expense' ? 'block' : 'none';
+      document.getElementById('btnScanInsideAdd').style.display = type === 'expense' ? 'block' : 'none';
+      const cats = type === 'income' ? INCOME_CATS : EXPENSE_CATS;
+      document.getElementById('txCategory').innerHTML = cats.map(c => `<option value="${c}">${CAT_ICONS[c] || ''} ${c}</option>`).join('');
+    }
+
+    function saveManualTransaction() {
+      const merchant = document.getElementById('txMerchant').value.trim();
+      const rawAmount = parseFloat(document.getElementById('txAmount').value);
+      const inputCurr = document.getElementById('txInputCurrency').value;
+      const date = document.getElementById('txDate').value || toISODate(new Date());
+      const category = document.getElementById('txCategory').value;
+      const { paymentMethod, paymentDetail } = getPaymentData('tx');
+      const items = state.modalType === 'expense' ? readBreakdownRows('tx', inputCurr) : [];
+
+      if (!merchant || isNaN(rawAmount) || rawAmount <= 0) {
+        showToast('Ingresa un concepto y monto válido');
+        return;
+      }
+
+      const amountUSD = inputCurr === 'VES' ? (rawAmount / state.settings.bcvRate) : rawAmount;
+
+      state.transactions.push({
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type: state.modalType,
+        merchant,
+        amount: amountUSD,
+        originalAmount: rawAmount,
+        originalCurrency: inputCurr,
+        date,
+        category,
+        paymentMethod,
+        paymentDetail,
+        items,
+        fromReceipt: false
+      });
+
+      saveTransactions();
+      closeAddModal();
+      renderAll();
+      showToast('Movimiento guardado');
+    }
+
+    // RECEIPT SCANNER + GEMINI
+    function handleReceiptSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        const dataUrl = e.target.result;
+        state.pendingImageUrl = dataUrl;
+        state.pendingImageMime = file.type || 'image/jpeg';
+        state.pendingImageBase64 = dataUrl.split(',')[1];
+
+        document.getElementById('receiptPreviewImg').src = dataUrl;
+        document.getElementById('selectedPreviewBox').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function analyzeReceiptWithGemini() {
+      if (!state.pendingImageBase64) return;
+      const key = state.settings.geminiKey;
+      if (!key) {
+        showToast('Configura tu Gemini API Key en Ajustes o usa el modo Demo');
+        switchView('settings');
+        return;
+      }
+
+      const btn = document.getElementById('btnAnalyzeReceipt');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Analizando factura...';
+
+      const model = state.settings.geminiModel || 'gemini-3.8-flash';
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+
+      const prompt = `Analiza esta imagen de una factura o ticket de compra. Extrae únicamente un JSON válido sin bloques de código markdown con esta estructura exacta:
+{"merchant":"Nombre del comercio o tienda","total":0.00,"currency":"USD|VES","date":"YYYY-MM-DD","category":"Alimentación|Compras|Transporte|Servicios|Salud|Entretenimiento|Otros","items":[{"name":"Producto o servicio","amount":0.00}]}
+Si el ticket está en bolívares (Bs. o VES), pon "currency":"VES"; si está en dólares, pon "USD". Si no encuentras la fecha, usa "${toISODate(new Date())}". En "items" lista los productos o servicios con su monto; si no se distinguen, devuelve [].`;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: state.pendingImageMime, data: state.pendingImageBase64 } }
+              ]
+            }],
+            generationConfig: { temperature: 0.1 }
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || 'Error en Gemini API');
+
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const cleaned = rawText.replace(/```json|```/gi, '').trim();
+        const parsed = JSON.parse(cleaned);
+
+        openVerifyStep({
+          merchant: parsed.merchant || '',
+          total: parsed.total || '',
+          currency: parsed.currency === 'VES' ? 'VES' : 'USD',
+          date: parsed.date || toISODate(new Date()),
+          category: EXPENSE_CATS.includes(parsed.category) ? parsed.category : 'Otros',
+          items: Array.isArray(parsed.items) ? parsed.items : [],
+          isDemo: false
+        });
+      } catch (err) {
+        showToast('No se pudo leer con Gemini: ' + err.message);
+        openVerifyStep({
+          merchant: '',
+          total: '',
+          date: toISODate(new Date()),
+          category: 'Otros',
+          isDemo: true,
+          warnText: '⚠ Error automático — ingresa o corrige manualmente'
+        });
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Analizar factura con Gemini';
+      }
+    }
+
+    function simulateReceiptScan() {
+      openVerifyStep({
+        merchant: 'Supermercado FreshMarket',
+        total: 48.75,
+        currency: 'USD',
+        date: toISODate(new Date()),
+        category: 'Alimentación',
+        items: [
+          { name: 'Harina de Maíz x3', amount: 4.50 },
+          { name: 'Pechuga de Pollo 2kg', amount: 14.25 },
+          { name: 'Queso Blanco 1kg', amount: 8.50 },
+          { name: 'Frutas y Verduras', amount: 21.50 }
+        ],
+        isDemo: true,
+        warnText: '✓ Datos de ejemplo — verifica o edita manualmente'
+      });
+    }
+
+    function openVerifyStep(data) {
+      document.getElementById('scannerStepUpload').style.display = 'none';
+      document.getElementById('scannerStepVerify').style.display = 'block';
+
+      const badge = document.getElementById('verifyBadge');
+      if (data.warnText) {
+        badge.textContent = data.warnText;
+        badge.className = 'badge warn';
+      } else {
+        badge.textContent = '✓ Extraído con Gemini — Verifica los datos';
+        badge.className = 'badge';
+      }
+
+      const img = document.getElementById('verifyPreviewImg');
+      if (state.pendingImageUrl) {
+        img.src = state.pendingImageUrl;
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+
+      document.getElementById('scanMerchant').value = data.merchant || '';
+      document.getElementById('scanAmount').value = data.total !== '' ? data.total : '';
+      document.getElementById('scanCurrency').value = data.currency || state.settings.displayCurrency || 'USD';
+      document.getElementById('scanDate').value = data.date || toISODate(new Date());
+      document.getElementById('scanCategory').value = data.category || 'Otros';
+      document.getElementById('scanNotes').value = '';
+      onPaymentMethodChange('scan');
+
+      clearBreakdownRows('scan');
+      if (Array.isArray(data.items) && data.items.length) {
+        data.items.forEach(it => addBreakdownRow('scan', it.name || '', it.amount ?? ''));
+      }
+    }
+
+    function resetScanner() {
+      state.pendingImageBase64 = null;
+      state.pendingImageMime = null;
+      state.pendingImageUrl = null;
+      document.getElementById('receiptFileInput').value = '';
+      document.getElementById('selectedPreviewBox').style.display = 'none';
+      document.getElementById('scannerStepVerify').style.display = 'none';
+      document.getElementById('scannerStepUpload').style.display = 'block';
+    }
+
+    function confirmScannedExpense() {
+      const merchant = document.getElementById('scanMerchant').value.trim();
+      const rawAmount = parseFloat(document.getElementById('scanAmount').value);
+      const scanCurr = document.getElementById('scanCurrency').value;
+      const date = document.getElementById('scanDate').value || toISODate(new Date());
+      const category = document.getElementById('scanCategory').value;
+      const notes = document.getElementById('scanNotes').value.trim();
+      const { paymentMethod, paymentDetail } = getPaymentData('scan');
+      const items = readBreakdownRows('scan', scanCurr);
+
+      if (!merchant || isNaN(rawAmount) || rawAmount <= 0) {
+        showToast('Verifica el comercio y el monto total');
+        return;
+      }
+
+      const amountUSD = scanCurr === 'VES' ? (rawAmount / state.settings.bcvRate) : rawAmount;
+
+      state.transactions.push({
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type: 'expense',
+        merchant: notes ? `${merchant} (${notes})` : merchant,
+        amount: amountUSD,
+        originalAmount: rawAmount,
+        originalCurrency: scanCurr,
+        date,
+        category,
+        paymentMethod,
+        paymentDetail,
+        items,
+        fromReceipt: true
+      });
+
+      saveTransactions();
+      resetScanner();
+      renderAll();
+      switchView('dashboard');
+      showToast('Egreso de factura guardado');
+    }
+
+    // EXCHANGE CAPITAL (USD / CRIPTO <-> BS)
+    function openExchangeModal() {
+      document.getElementById('exchangeModal').classList.add('open');
+      document.getElementById('exRate').value = Number(state.settings.bcvRate).toFixed(2);
+      document.getElementById('exAmountUSD').value = '';
+      document.getElementById('exAmountVES').value = '';
+      document.getElementById('exDate').value = toISODate(new Date());
+      document.getElementById('exNotes').value = '';
+      setExchangeType('sell');
+    }
+
+    function closeExchangeModal() {
+      document.getElementById('exchangeModal').classList.remove('open');
+    }
+
+    function setExchangeType(type) {
+      state.exchangeType = type;
+      document.getElementById('exBtnSell').classList.toggle('active', type === 'sell');
+      document.getElementById('exBtnBuy').classList.toggle('active', type === 'buy');
+      document.getElementById('exAmountLabel').textContent = type === 'sell' ? 'Monto vendido (USD / Cripto)' : 'Monto comprado (USD / Cripto)';
+      document.getElementById('exVESLabel').textContent = type === 'sell' ? 'Bolívares recibidos (Bs.)' : 'Bolívares pagados (Bs.)';
+      onExchangeInput(state.lastExchangeField || 'usd');
+    }
+
+    function onExchangeInput(source) {
+      if (source === 'usd' || source === 'ves') {
+        state.lastExchangeField = source;
+      }
+      const rate = parseFloat(document.getElementById('exRate').value);
+      const usdEl = document.getElementById('exAmountUSD');
+      const vesEl = document.getElementById('exAmountVES');
+
+      if (isNaN(rate) || rate <= 0) return;
+
+      const active = (source === 'rate') ? (state.lastExchangeField || 'usd') : source;
+      if (active === 'usd') {
+        const usd = parseFloat(usdEl.value);
+        vesEl.value = (!isNaN(usd) && usd > 0) ? (usd * rate).toFixed(2) : '';
+      } else {
+        const ves = parseFloat(vesEl.value);
+        usdEl.value = (!isNaN(ves) && ves > 0) ? (ves / rate).toFixed(2) : '';
+      }
+    }
+
+    function saveExchange() {
+      const asset = document.getElementById('exAsset').value;
+      const rate = parseFloat(document.getElementById('exRate').value);
+      let amountUSD = parseFloat(document.getElementById('exAmountUSD').value);
+      let amountVES = parseFloat(document.getElementById('exAmountVES').value);
+      const bank = document.getElementById('exBank').value;
+      const date = document.getElementById('exDate').value || toISODate(new Date());
+      const notes = document.getElementById('exNotes').value.trim();
+
+      if (isNaN(rate) || rate <= 0) {
+        showToast('Ingresa una tasa válida');
+        return;
+      }
+      if ((isNaN(amountUSD) || amountUSD <= 0) && !isNaN(amountVES) && amountVES > 0) {
+        amountUSD = amountVES / rate;
+      }
+      if ((isNaN(amountVES) || amountVES <= 0) && !isNaN(amountUSD) && amountUSD > 0) {
+        amountVES = amountUSD * rate;
+      }
+
+      if (isNaN(amountUSD) || amountUSD <= 0 || isNaN(amountVES) || amountVES <= 0) {
+        showToast('Ingresa el monto en USD o en Bolívares');
+        return;
+      }
+
+      state.exchanges.unshift({
+        id: 'ex_' + Date.now(),
+        type: state.exchangeType, // sell | buy
+        asset,
+        amountUSD,
+        rate,
+        amountVES,
+        bank,
+        date,
+        notes
+      });
+      localStorage.setItem(EXCHANGES_KEY, JSON.stringify(state.exchanges));
+      closeExchangeModal();
+      renderExchanges();
+      renderAccountBalances();
+      showToast('Operación de cambio registrada');
+    }
+
+    function deleteExchange(id) {
+      state.exchanges = state.exchanges.filter(e => e.id !== id);
+      localStorage.setItem(EXCHANGES_KEY, JSON.stringify(state.exchanges));
+      renderExchanges();
+      renderAccountBalances();
+      showToast('Cambio eliminado');
+    }
+
+    // ONBOARDING, PERFIL Y SALDOS POR MÉTODO
+    function openOnboardingModal() {
+      document.getElementById('onboardingModal').classList.add('open');
+      document.getElementById('onboardName').value = state.profile.name || '';
+      const activeNames = new Set(state.profile.methods.map(m => m.name));
+
+      const renderChips = (containerId, list, kind, currency) => {
+        document.getElementById(containerId).innerHTML = list.map(name => `
+          <button type="button" class="chip ${activeNames.has(name) ? 'active' : ''}" data-name="${escapeHtml(name)}" data-kind="${kind}" data-currency="${currency}" onclick="this.classList.toggle('active')">
+            ${escapeHtml(name)}
+          </button>
+        `).join('');
+      };
+
+      renderChips('onboardBankChips', PRESET_BANKS, 'bank', 'VES');
+      renderChips('onboardCryptoChips', PRESET_CRYPTO, 'crypto', 'USD');
+      renderChips('onboardCashChips', PRESET_CASH, 'cash', 'USD');
+    }
+
+    function completeOnboarding() {
+      const name = document.getElementById('onboardName').value.trim() || 'Mi Cartera';
+      const selectedChips = document.querySelectorAll('#onboardingModal .chip.active');
+      const methods = [];
+      selectedChips.forEach((chip, i) => {
+        const mName = chip.dataset.name;
+        const existing = state.profile.methods.find(m => m.name === mName);
+        methods.push({
+          id: existing ? existing.id : 'm_' + Date.now() + '_' + i,
+          name: mName,
+          kind: chip.dataset.kind,
+          currency: chip.dataset.currency,
+          initialBalance: existing ? existing.initialBalance : 0
+        });
+      });
+
+      if (!methods.length) {
+        showToast('Selecciona al menos un método o banco');
+        return;
+      }
+
+      state.profile = { completed: true, name, methods };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(state.profile));
+      document.getElementById('onboardingModal').classList.remove('open');
+      updateProfileUI();
+      renderAccountBalances();
+      showToast(`¡Bienvenido, ${name}!`);
+    }
+
+    function updateProfileUI() {
+      const name = state.profile.name;
+      document.getElementById('profileNameInput').value = name || '';
+      if (name && document.getElementById('pageTitle').textContent === 'Resumen') {
+        document.getElementById('pageSubtitle').textContent = `Hola, ${name} • Semanal, mensual y anual`;
+      }
+    }
+
+    function saveProfileName() {
+      state.profile.name = document.getElementById('profileNameInput').value.trim();
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(state.profile));
+      updateProfileUI();
+      showToast('Nombre actualizado');
+    }
+
+    function getMethodTransactionsAndExchanges(method) {
+      const rate = state.settings.bcvRate || 50;
+      const entries = [];
+
+      state.transactions.forEach(tx => {
+        const matchesBank = (tx.paymentMethod === 'Pago Móvil' || tx.paymentMethod === 'Débito') && tx.paymentDetail === method.name;
+        const matchesCrypto = tx.paymentMethod === 'Binance/Cripto' && method.kind === 'crypto' && method.name.includes(tx.paymentDetail || 'USDT');
+        const matchesCash = tx.paymentMethod === 'Efectivo' && method.kind === 'cash';
+
+        if (matchesBank || matchesCrypto || matchesCash) {
+          const sign = tx.type === 'income' ? 1 : -1;
+          let delta;
+          if (tx.originalCurrency === method.currency && tx.originalAmount != null) {
+            delta = Number(tx.originalAmount);
+          } else {
+            delta = method.currency === 'VES' ? (tx.amount * rate) : tx.amount;
+          }
+          entries.push({
+            id: tx.id,
+            kind: 'tx',
+            date: tx.date,
+            title: tx.merchant,
+            subtitle: `${tx.category} • ${formatMethodLabel(tx)}`,
+            delta: sign * delta
+          });
+        }
+      });
+
+      state.exchanges.forEach(ex => {
+        const isSell = ex.type === 'sell';
+        if (method.kind === 'bank' && ex.bank === method.name) {
+          entries.push({
+            id: ex.id,
+            kind: 'ex',
+            date: ex.date,
+            title: isSell ? `Venta ${ex.asset} → Bs.` : `Compra ${ex.asset} ← Bs.`,
+            subtitle: `Cambio a tasa ${ex.rate.toFixed(2)}`,
+            delta: isSell ? ex.amountVES : -ex.amountVES
+          });
+        } else if ((method.kind === 'cash' && ex.asset.includes('Efectivo')) || (method.kind === 'crypto' && method.name.includes(ex.asset))) {
+          entries.push({
+            id: ex.id,
+            kind: 'ex',
+            date: ex.date,
+            title: isSell ? `Venta ${ex.asset} → Bs.` : `Compra ${ex.asset} ← Bs.`,
+            subtitle: `Banco: ${ex.bank}`,
+            delta: isSell ? -ex.amountUSD : ex.amountUSD
+          });
+        }
+      });
+
+      entries.sort((a, b) => b.date.localeCompare(a.date));
+      return entries;
+    }
+
+    function computeMethodBalances() {
+      return state.profile.methods.map(method => {
+        const entries = getMethodTransactionsAndExchanges(method);
+        const balance = Number(method.initialBalance || 0) + entries.reduce((s, e) => s + e.delta, 0);
+        return { ...method, currentBalance: balance, entriesCount: entries.length };
+      });
+    }
+
+    function renderAccountBalances() {
+      const container = document.getElementById('accountBalancesList');
+      const items = computeMethodBalances();
+      if (!items.length) {
+        container.innerHTML = '<div class="empty-state">No hay métodos configurados. Pulsa Gestionar.</div>';
+        return;
+      }
+      container.innerHTML = items.map(m => {
+        const icon = m.kind === 'bank' ? '🏦' : (m.kind === 'crypto' ? '🪙' : '💵');
+        const formatted = m.currency === 'VES'
+          ? `Bs. ${m.currentBalance.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+          : `$${m.currentBalance.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        return `
+          <div class="account-row clickable" onclick="openAccountDetailModal('${m.id}')">
+            <div>
+              <div style="font-size:14.5px; font-weight:600;">${icon} ${escapeHtml(m.name)}</div>
+              <div style="font-size:11.5px; color:var(--text-secondary);">${m.currency === 'VES' ? 'Bolívares (Bs.)' : 'Dólares / Cripto ($)'} • ${m.entriesCount} mov.</div>
+            </div>
+            <div style="font-size:15px; font-weight:700; color:${m.currentBalance >= 0 ? 'var(--text)' : 'var(--red)'};">${formatted} ›</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAccountDetailModal(methodId) {
+      const method = state.profile.methods.find(m => m.id === methodId);
+      if (!method) return;
+      const entries = getMethodTransactionsAndExchanges(method);
+      const total = Number(method.initialBalance || 0) + entries.reduce((s, e) => s + e.delta, 0);
+      const fmt = v => method.currency === 'VES'
+        ? `Bs. ${Math.abs(v).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        : `$${Math.abs(v).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      document.getElementById('accountDetailTitle').textContent = method.name;
+      const listHtml = entries.length
+        ? entries.map(e => `
+            <div class="detail-item-row" ${e.kind === 'tx' ? `style="cursor:pointer" onclick="closeAccountDetailModal(); openDetailModal('${e.id}')"` : ''}>
+              <div>
+                <div style="font-weight:600;">${escapeHtml(e.title)}</div>
+                <div style="font-size:11.5px; color:var(--text-secondary);">${e.date} • ${escapeHtml(e.subtitle)}</div>
+              </div>
+              <strong class="${e.delta >= 0 ? 'text-green' : 'text-red'}">${e.delta >= 0 ? '+' : '-'}${fmt(e.delta)}</strong>
+            </div>
+          `).join('')
+        : '<div style="font-size:13px; color:var(--text-secondary);">No hay movimientos registrados en esta cuenta.</div>';
+
+      document.getElementById('accountDetailBody').innerHTML = `
+        <div class="summary-pill" style="margin-bottom:14px;">
+          <div class="label">Saldo actual</div>
+          <div class="value ${total >= 0 ? 'text-green' : 'text-red'}" style="font-size:24px;">${total < 0 ? '-' : ''}${fmt(total)}</div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Saldo inicial: ${fmt(method.initialBalance || 0)}</div>
+        </div>
+        <div class="card-title">Movimientos que afectan esta cuenta</div>
+        <div class="breakdown-box" style="margin-bottom:0;">${listHtml}</div>
+      `;
+      document.getElementById('accountDetailModal').classList.add('open');
+    }
+
+    function closeAccountDetailModal() {
+      document.getElementById('accountDetailModal').classList.remove('open');
+    }
+
+    function openManageMethodsModal() {
+      document.getElementById('manageMethodsModal').classList.add('open');
+      renderManageMethodsList();
+    }
+
+    function closeManageMethodsModal() {
+      document.getElementById('manageMethodsModal').classList.remove('open');
+      renderAccountBalances();
+    }
+
+    function renderManageMethodsList() {
+      const container = document.getElementById('manageMethodsList');
+      container.innerHTML = state.profile.methods.map((m, idx) => `
+        <div class="account-row" style="gap:8px;">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.name)}</div>
+            <div style="font-size:11px; color:var(--text-secondary);">Saldo inicial (${m.currency === 'VES' ? 'Bs.' : '$'})</div>
+          </div>
+          <input type="number" class="input" style="width:105px; padding:7px 10px;" step="0.01" value="${m.initialBalance || 0}" onchange="updateMethodInitialBalance(${idx}, this.value)" />
+          <button type="button" class="btn-remove-item" onclick="removeMethod(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function updateMethodInitialBalance(idx, val) {
+      const n = parseFloat(val);
+      state.profile.methods[idx].initialBalance = isNaN(n) ? 0 : n;
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(state.profile));
+      renderAccountBalances();
+    }
+
+    function removeMethod(idx) {
+      state.profile.methods.splice(idx, 1);
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(state.profile));
+      renderManageMethodsList();
+      renderAccountBalances();
+    }
+
+    function addCustomMethod() {
+      const name = document.getElementById('customMethodName').value.trim();
+      const kind = document.getElementById('customMethodType').value;
+      if (!name) {
+        showToast('Escribe el nombre del banco o billetera');
+        return;
+      }
+      state.profile.methods.push({
+        id: 'm_' + Date.now(),
+        name,
+        kind,
+        currency: kind === 'bank' ? 'VES' : 'USD',
+        initialBalance: 0
+      });
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(state.profile));
+      document.getElementById('customMethodName').value = '';
+      renderManageMethodsList();
+      renderAccountBalances();
+      showToast('Método agregado');
+    }
+
+    // GOOGLE SIGN-IN & MONTHLY GOOGLE SHEETS BACKUP
+    function saveGoogleState() {
+      localStorage.setItem('finanzas_apple_google_v1', JSON.stringify(state.google));
+    }
+
+    function updateGoogleUI() {
+      document.getElementById('googleClientIdInput').value = state.google.clientId || '';
+      const statusBox = document.getElementById('googleStatusBox');
+      const btnIn = document.getElementById('btnGoogleSignIn');
+      const btnBackup = document.getElementById('btnBackupSheetsNow');
+      const btnOut = document.getElementById('btnGoogleSignOut');
+
+      if (state.google.accessToken && state.google.email) {
+        statusBox.innerHTML = `✅ Conectado como <strong>${escapeHtml(state.google.email)}</strong><br/>Respaldo mensual automático activo${state.google.lastBackedUpMonth ? ` (Último: ${state.google.lastBackedUpMonth})` : ''}.`;
+        btnIn.style.display = 'none';
+        btnBackup.style.display = 'block';
+        btnOut.style.display = 'block';
+      } else {
+        statusBox.textContent = 'Inicia sesión con tu cuenta de Google para conectar tu Google Sheet y enviar un respaldo automático al final de cada mes.';
+        btnIn.style.display = 'flex';
+        btnBackup.style.display = 'none';
+        btnOut.style.display = 'none';
+      }
+    }
+
+    function signInWithGoogle() {
+      const clientId = document.getElementById('googleClientIdInput').value.trim() || state.google.clientId;
+      if (!clientId) {
+        showToast('Ingresa tu Google OAuth Client ID en Ajustes');
+        switchView('settings');
+        return;
+      }
+      state.google.clientId = clientId;
+      saveGoogleState();
+      document.getElementById('googlePermissionModal').classList.add('open');
+    }
+
+    function closeGooglePermissionModal() {
+      document.getElementById('googlePermissionModal').classList.remove('open');
+    }
+
+    function proceedGoogleOAuth() {
+      closeGooglePermissionModal();
+      const clientId = state.google.clientId;
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        showToast('No se pudo cargar Google Identity Services (revisa tu conexión o abre vía HTTPS)');
+        return;
+      }
+
+      const tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: 'openid email profile https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive.file',
+        callback: async (resp) => {
+          if (resp.error) {
+            showToast('Error Google Sign-In: ' + resp.error);
+            return;
+          }
+          state.google.accessToken = resp.access_token;
+          try {
+            const uRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+              headers: { Authorization: `Bearer ${resp.access_token}` }
+            });
+            const uData = await uRes.json();
+            state.google.email = uData.email || '';
+            state.google.name = uData.name || '';
+          } catch (_) {}
+          saveGoogleState();
+          updateGoogleUI();
+          showToast('Sesión iniciada con Google');
+          checkMonthlyAutoBackup();
+        }
+      });
+      tokenClient.requestAccessToken({ prompt: 'select_account consent' });
+    }
+
+    function signOutGoogle() {
+      state.google.accessToken = '';
+      state.google.email = '';
+      state.google.name = '';
+      saveGoogleState();
+      updateGoogleUI();
+      showToast('Sesión de Google cerrada');
+    }
+
+    async function ensureBackupSpreadsheet() {
+      if (state.google.spreadsheetId) return state.google.spreadsheetId;
+      const res = await fetch('https://sheets.googleapis.com/v4/spreadsheets', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${state.google.accessToken}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          properties: { title: 'FinanzasApple_Respaldo' }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'No se pudo crear Google Sheet');
+      state.google.spreadsheetId = data.spreadsheetId;
+      saveGoogleState();
+      return data.spreadsheetId;
+    }
+
+    async function backupToGoogleSheets(manual = false) {
+      if (!state.google.accessToken) {
+        if (manual) showToast('Inicia sesión con Google primero');
+        return;
+      }
+      try {
+        const sheetId = await ensureBackupSpreadsheet();
+        const now = new Date();
+        const monthTag = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+        const rows = [
+          ['RESPALDO MENSUAL', monthTag, 'Usuario', state.profile.name || state.google.email, 'Tasa BCV', state.settings.bcvRate],
+          [],
+          ['Fecha', 'Tipo', 'Comercio/Concepto', 'Categoría', 'Monto USD', 'Método de Pago', 'Banco/Detalle'],
+          ...state.transactions.map(t => [
+            t.date,
+            t.type === 'income' ? 'Ingreso' : 'Egreso',
+            t.merchant,
+            t.category,
+            Number(t.amount).toFixed(2),
+            t.paymentMethod || '',
+            t.paymentDetail || ''
+          ])
+        ];
+
+        const range = `A1`;
+        const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent(range)}?valueInputOption=USER_ENTERED`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${state.google.accessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ values: rows })
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.error?.message || 'Error al escribir en Google Sheet');
+        }
+        state.google.lastBackedUpMonth = monthTag;
+        saveGoogleState();
+        updateGoogleUI();
+        if (manual) showToast('Respaldo enviado a Google Sheets');
+      } catch (err) {
+        if (manual) showToast('Error respaldo: ' + err.message);
+      }
+    }
+
+    function checkMonthlyAutoBackup() {
+      if (!state.google.accessToken) return;
+      const now = new Date();
+      const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const currentMonthTag = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      if (now.getDate() >= lastDay && state.google.lastBackedUpMonth !== currentMonthTag) {
+        backupToGoogleSheets(false);
+      }
+    }
+
+    function renderExchanges() {
+      const el = document.getElementById('exchangeList');
+      if (!state.exchanges.length) {
+        el.innerHTML = '<div class="empty-state">No hay cambios de Efectivo USD / Cripto registrados.</div>';
+        return;
+      }
+      el.innerHTML = state.exchanges.slice(0, 8).map(ex => {
+        const isSell = ex.type === 'sell';
+        const title = isSell ? `Venta ${ex.asset} → Bs.` : `Compra ${ex.asset} ← Bs.`;
+        return `
+          <div class="tx-item">
+            <div class="tx-left">
+              <div class="tx-icon">${ex.asset.includes('Efectivo') ? '💵' : '🪙'}</div>
+              <div class="tx-info">
+                <div class="tx-title">${escapeHtml(title)}</div>
+                <div class="tx-meta">${ex.date} • Tasa ${ex.rate.toFixed(2)} • ${escapeHtml(ex.bank)}${ex.notes ? ' • ' + escapeHtml(ex.notes) : ''}</div>
+              </div>
+            </div>
+            <div class="tx-right">
+              <div class="tx-amount ${isSell ? 'text-green' : 'text-blue'}">
+                ${isSell ? '+' : '-'}Bs. ${ex.amountVES.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </div>
+              <div style="font-size:11.5px; color:var(--text-secondary);">
+                ${isSell ? '-' : '+'}$${ex.amountUSD.toFixed(2)} ${escapeHtml(ex.asset)}
+              </div>
+              <button class="tx-delete" onclick="deleteExchange('${ex.id}')">Eliminar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadSampleData(silent = false) {
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      state.transactions = [
+        { id: 's1', type: 'income', merchant: 'Salario Mensual', amount: 2450.00, date: `${ym}-01`, category: 'Salario', paymentMethod: 'Binance/Cripto', paymentDetail: 'USDT', items: [], fromReceipt: false },
+        { id: 's2', type: 'expense', merchant: 'Supermercado Central', amount: 142.80, date: `${ym}-03`, category: 'Alimentación', paymentMethod: 'Débito', paymentDetail: 'Banesco', items: [{ name: 'Proteínas y Carnes', amount: 68.50 }, { name: 'Víveres y Granos', amount: 44.30 }, { name: 'Frutas y Verduras', amount: 30.00 }], fromReceipt: true },
+        { id: 's3', type: 'expense', merchant: 'Estación de Servicio', amount: 54.00, date: `${ym}-05`, category: 'Transporte', paymentMethod: 'Pago Móvil', paymentDetail: 'Banco de Venezuela (BDV)', items: [{ name: 'Gasolina 45L', amount: 45.00 }, { name: 'Aditivo', amount: 9.00 }], fromReceipt: true },
+        { id: 's4', type: 'income', merchant: 'Diseño Freelance', amount: 380.00, date: `${ym}-08`, category: 'Freelance', paymentMethod: 'Efectivo', paymentDetail: 'Dólar USD', items: [], fromReceipt: false },
+        { id: 's5', type: 'expense', merchant: 'Electricidad e Internet', amount: 96.50, date: `${ym}-10`, category: 'Servicios', paymentMethod: 'Pago Móvil', paymentDetail: 'Mercantil', items: [{ name: 'Fibra Óptica', amount: 55.00 }, { name: 'Servicio Eléctrico', amount: 41.50 }], fromReceipt: true },
+        { id: 's6', type: 'expense', merchant: 'Cafetería Artisanal', amount: 18.40, date: toISODate(now), category: 'Alimentación', paymentMethod: 'Efectivo', paymentDetail: 'Dólar USD', items: [{ name: 'Café Latte x2', amount: 9.40 }, { name: 'Croissant x2', amount: 9.00 }], fromReceipt: true }
+      ];
+      saveTransactions();
+      renderAll();
+      if (!silent) showToast('Datos de ejemplo cargados');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state.transactions, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `finanzas_${toISODate(new Date())}.json`;
+      a.click();
+    }
+
+    function clearAllData() {
+      if (!confirm('¿Seguro que deseas borrar todos los movimientos?')) return;
+      state.transactions = [];
+      saveTransactions();
+      renderAll();
+      showToast('Datos borrados');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // PWA (INSTALAR APP EN ANDROID / TELÉFONO)
+    let deferredInstallPrompt = null;
+
+    function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#007AFF"/><text x="256" y="325" font-size="260" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="bold">$</text></svg>`;
+      const iconUrl = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
+      const manifest = {
+        name: 'Finanzas — Registro Personal',
+        short_name: 'Finanzas',
+        start_url: location.href,
+        display: 'standalone',
+        background_color: '#F2F2F7',
+        theme_color: '#007AFF',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById('btnInstallPWA');
+        if (btn) btn.style.display = 'block';
+      });
+    }
+
+    async function installPWA() {
+      if (!deferredInstallPrompt) {
+        showToast('Usa el menú ⋮ de Chrome → Instalar aplicación');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('btnInstallPWA').style.display = 'none';
+    }
+
+    setupPWA();
+    init();
+  </script>
+</body>
+</html>
